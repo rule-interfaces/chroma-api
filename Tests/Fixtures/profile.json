@@ -1,0 +1,168 @@
+{
+  "namespace": "Chroma",
+  "oneModule": true,
+  "root": "/api/v2",
+  "corrections": {
+    "paths": {
+      "/api/v2/tenants/{tenant_name}": null,
+      "/api/v2/tenants/{tenant}": {
+        "get": {
+          "tags": [
+            "Tenant"
+          ],
+          "summary": "Get tenant",
+          "description": "Returns an existing tenant by name.",
+          "operationId": "get_tenant",
+          "parameters": [
+            {
+              "name": "tenant",
+              "in": "path",
+              "description": "Tenant UUID",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Tenant found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GetTenantResponse"
+                  },
+                  "example": {
+                    "name": "1e30d217-3d78-4f8c-b244-79381dc6a254",
+                    "resource_name": null
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Tenant not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Server error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ]
+        },
+        "patch": {
+          "tags": [
+            "Tenant"
+          ],
+          "summary": "Update tenant",
+          "description": "Updates an existing tenant by name.",
+          "operationId": "update_tenant",
+          "parameters": [
+            {
+              "name": "tenant",
+              "in": "path",
+              "description": "Tenant UUID",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateTenantPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Tenant updated successfully",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UpdateTenantResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Tenant not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "Tenant resource name already set",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Server error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "ApiKeyAuth": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}
