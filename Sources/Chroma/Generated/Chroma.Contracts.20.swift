@@ -4,6 +4,7 @@ public import Form
 import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -78,6 +79,7 @@ extension ChromaContracts.API.Tenants.Databases.Collections.List: HTTP.Operation
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v2/tenants/{}/databases/by-id/{}")
         "api/v2/tenants"
         \.tenant
         "databases"

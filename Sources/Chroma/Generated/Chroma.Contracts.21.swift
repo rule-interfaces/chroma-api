@@ -1,5 +1,6 @@
 public import Chroma_Types
 public import HTTP
+import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -21,6 +22,7 @@ extension ChromaContracts.API.Tenants.Databases.CollectionsCount.Get: HTTP.Opera
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v2/tenants/{}/databases/by-id/{}")
         "api/v2/tenants"
         \.tenant
         "databases"

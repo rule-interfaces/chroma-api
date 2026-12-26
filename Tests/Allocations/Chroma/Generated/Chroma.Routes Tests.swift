@@ -26,8 +26,8 @@
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Conditional.Get.Create.route", expected: 5) {
                 Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Conditional.Get.Create.route)
             }
-            Self.record("ChromaContracts.API.Tenants.Databases.Collections.Count.Get.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Count.Get.route) }
-            Self.record("ChromaContracts.API.Tenants.Databases.Collections.ForkCount.Get.route", expected: 5) {
+            Self.record("ChromaContracts.API.Tenants.Databases.Collections.Count.Get.route", expected: 6) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Count.Get.route) }
+            Self.record("ChromaContracts.API.Tenants.Databases.Collections.ForkCount.Get.route", expected: 6) {
                 Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.ForkCount.Get.route)
             }
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Functions.Attach.Create.route", expected: 5) {
@@ -36,10 +36,10 @@
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Functions.Get.route", expected: 5) {
                 Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Functions.Get.route)
             }
-            Self.record("ChromaContracts.API.Tenants.Databases.Collections.IndexingStatus.Get.route", expected: 5) {
+            Self.record("ChromaContracts.API.Tenants.Databases.Collections.IndexingStatus.Get.route", expected: 6) {
                 Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.IndexingStatus.Get.route)
             }
-            Self.record("ChromaContracts.API.Tenants.Databases.Collections.List.route", expected: 4) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.List.route) }
+            Self.record("ChromaContracts.API.Tenants.Databases.Collections.List.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.List.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Create.route", expected: 4) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Create.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.GetTenantDatabaseCollectionId.route", expected: 4) {
                 Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.GetTenantDatabaseCollectionId.route)
@@ -60,7 +60,7 @@
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Search.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Search.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Update.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Update.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Collections.Upsert.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Collections.Upsert.route) }
-            Self.record("ChromaContracts.API.Tenants.Databases.CollectionsCount.Get.route", expected: 4) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.CollectionsCount.Get.route) }
+            Self.record("ChromaContracts.API.Tenants.Databases.CollectionsCount.Get.route", expected: 5) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.CollectionsCount.Get.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.List.route", expected: 3) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.List.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Create.route", expected: 3) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Create.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Get.route", expected: 3) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Get.route) }

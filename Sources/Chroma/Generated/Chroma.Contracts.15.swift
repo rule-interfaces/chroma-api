@@ -2,6 +2,7 @@ public import Chroma_Types
 public import Form
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -24,6 +25,7 @@ extension ChromaContracts.API.Tenants.Databases.Collections.Count.Get: HTTP.Oper
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v2/tenants/{}/databases/{}/collections/by-id/{}")
         "api/v2/tenants"
         \.tenant
         "databases"

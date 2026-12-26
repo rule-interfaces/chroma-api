@@ -17,11 +17,11 @@ extension Chroma.Key {
     public static var coder: Chroma.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Chroma.has(json, ["MetadataField"]) { return .object(try Chroma.Key.Object.coder.parse(json: json)) }
                 if json.isString && [.string("Document")].contains(json) { return .document(try String.coder.parse(json: json)) }
                 if json.isString && [.string("Embedding")].contains(json) { return .embedding(try String.coder.parse(json: json)) }
                 if json.isString && [.string("Metadata")].contains(json) { return .metadata(try String.coder.parse(json: json)) }
                 if json.isString && [.string("Score")].contains(json) { return .score(try String.coder.parse(json: json)) }
+                if json.isObject && Chroma.has(json, ["MetadataField"]) { return .object(try Chroma.Key.Object.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
