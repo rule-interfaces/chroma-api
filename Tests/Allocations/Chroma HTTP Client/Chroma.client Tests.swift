@@ -14,7 +14,6 @@
                 IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: [])
             }
             let token: Chroma.Token = "secret"
-            // The client is a value of closures and texts: the origin and each header build theirs once.
             Self.record("Chroma.client(token:origin:over:)", expected: 14) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Chroma.client(token: token, over: network))
