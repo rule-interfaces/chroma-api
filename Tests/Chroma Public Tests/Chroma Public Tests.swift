@@ -4,7 +4,7 @@ import Chroma_Test_Support
 import Testing
 
 @Suite
-struct `a public import of Chroma` {
+struct `Chroma Public Tests` {
     @Test(.timeLimit(.minutes(1)))
     func `names a call type and calls it`() async throws {
         let chroma = Chroma.API(sending: { _ in
