@@ -1,7 +1,6 @@
 public import Chroma
 
 extension Chroma.API {
-    @frozen
     public enum Laws {}
 }
 
