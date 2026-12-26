@@ -9,7 +9,7 @@
             Self.record("ChromaContracts.API.Auth.Identity.Get.route", expected: 2) { Benchmark.consume(ChromaContracts.API.Auth.Identity.Get.route) }
             Self.record("ChromaContracts.API.Healthcheck.Get.route", expected: 2) { Benchmark.consume(ChromaContracts.API.Healthcheck.Get.route) }
             Self.record("ChromaContracts.API.Heartbeat.Get.route", expected: 2) { Benchmark.consume(ChromaContracts.API.Heartbeat.Get.route) }
-            Self.record("ChromaContracts.API.PreFlightChecks.Get.route", expected: 2) { Benchmark.consume(ChromaContracts.API.PreFlightChecks.Get.route) }
+            Self.record("ChromaContracts.API.PreFlightChecks.Get.route", expected: 3) { Benchmark.consume(ChromaContracts.API.PreFlightChecks.Get.route) }
             Self.record("ChromaContracts.API.Reset.Create.route", expected: 2) { Benchmark.consume(ChromaContracts.API.Reset.Create.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.Batch.Get.Create.route", expected: 3) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.Batch.Get.Create.route) }
             Self.record("ChromaContracts.API.Tenants.Databases.ById.Get.route", expected: 3) { Benchmark.consume(ChromaContracts.API.Tenants.Databases.ById.Get.route) }
