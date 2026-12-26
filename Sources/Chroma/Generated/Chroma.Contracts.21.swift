@@ -1,3 +1,4 @@
+public import Chroma_Types
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -5,18 +6,18 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 
-extension Chroma.API.Tenants.Databases {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts.API.Tenants.Databases {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct CollectionsCount: CollectionsCount.Interface, Sendable {
         public protocol Interface {
-            func get(tenant: String, database: String) async throws(Chroma.Failure) -> Int64
+            func get(tenant: String, database: String) async throws(Chroma.Failure) -> Int32
         }
     }
 }
 
-extension Chroma.API.Tenants.Databases.CollectionsCount: HTTP.Interface {}
+extension ChromaContracts.API.Tenants.Databases.CollectionsCount: HTTP.Interface {}
 
-extension Chroma.API.Tenants.Databases.CollectionsCount.Get: HTTP.Operation {
+extension ChromaContracts.API.Tenants.Databases.CollectionsCount.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get

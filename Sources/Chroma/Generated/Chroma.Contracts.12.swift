@@ -1,3 +1,4 @@
+public import Chroma_Types
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -6,23 +7,23 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension Chroma.API.Tenants.Databases.Collections.Conditional {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts.API.Tenants.Databases.Collections.Conditional {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Commit: Commit.Interface, Sendable {
         public protocol Interface {
             func create(
                 tenant: String,
                 database: String,
                 collectionId: String,
-                _ request: Chroma.API.Tenants.Databases.Collections.Conditional.Commit.Request.Create
+                _ request: ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit.Request.Create
             ) async throws(Chroma.Failure) -> Chroma.ConditionalCommitResult
         }
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.Conditional.Commit: HTTP.Interface {}
+extension ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit: HTTP.Interface {}
 
-extension Chroma.API.Tenants.Databases.Collections.Conditional.Commit.Create: HTTP.Operation {
+extension ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -33,15 +34,15 @@ extension Chroma.API.Tenants.Databases.Collections.Conditional.Commit.Create: HT
         "collections"
         \.collectionId
         "conditional/commit"
-        HTTP.Body.json(Chroma.API.Tenants.Databases.Collections.Conditional.Commit.Request.Create.self)
+        HTTP.Body.json(ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit.Request.Create.self)
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.Conditional.Commit {
+extension ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit {
     public enum Request {}
 }
 
-extension Chroma.API.Tenants.Databases.Collections.Conditional.Commit.Request {
+extension ChromaContracts.API.Tenants.Databases.Collections.Conditional.Commit.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var operations: [Chroma.ConditionalTransactionOperationPayload]

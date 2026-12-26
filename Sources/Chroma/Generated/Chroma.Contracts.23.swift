@@ -1,11 +1,12 @@
+public import Chroma_Types
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 
-extension Chroma.API.Tenants {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts.API.Tenants {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct DatabasesCount: DatabasesCount.Interface, Sendable {
         public protocol Interface {
             func get(tenant: String) async throws(Chroma.Failure) -> String
@@ -13,9 +14,9 @@ extension Chroma.API.Tenants {
     }
 }
 
-extension Chroma.API.Tenants.DatabasesCount: HTTP.Interface {}
+extension ChromaContracts.API.Tenants.DatabasesCount: HTTP.Interface {}
 
-extension Chroma.API.Tenants.DatabasesCount.Get: HTTP.Operation {
+extension ChromaContracts.API.Tenants.DatabasesCount.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get

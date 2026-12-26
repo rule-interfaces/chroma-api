@@ -2,19 +2,19 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension Chroma {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct API: API.Interface, Sendable {
         public protocol Interface {
-            var auth: Chroma.API.Auth { get }
-            var healthcheck: Chroma.API.Healthcheck { get }
-            var heartbeat: Chroma.API.Heartbeat { get }
-            var preFlightChecks: Chroma.API.PreFlightChecks { get }
-            var reset: Chroma.API.Reset { get }
-            var tenants: Chroma.API.Tenants { get }
-            var version: Chroma.API.Version { get }
+            var auth: ChromaContracts.API.Auth { get }
+            var healthcheck: ChromaContracts.API.Healthcheck { get }
+            var heartbeat: ChromaContracts.API.Heartbeat { get }
+            var preFlightChecks: ChromaContracts.API.PreFlightChecks { get }
+            var reset: ChromaContracts.API.Reset { get }
+            var tenants: ChromaContracts.API.Tenants { get }
+            var version: ChromaContracts.API.Version { get }
         }
     }
 }
 
-extension Chroma.API: HTTP.Interface {}
+extension ChromaContracts.API: HTTP.Interface {}

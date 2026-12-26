@@ -41,6 +41,299 @@
     "POST /api/v2/tenants/{tenant}/databases/{database}/collections/{collection_id}/upsert": "tenant(_:).database(_:).collection(_:).upsert",
     "PUT /api/v2/tenants/{tenant}/databases/{database}/collections/{collection_id}": "tenant(_:).database(_:).collection(_:).replace"
   },
+  "cases": {
+    "Chroma.API.Tenants.Databases.Collections.Conditional.Get.Request.Create.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Count.Request.GetQuery.ReadLevel": {
+      "index_and_bounded_wal": "indexAndBoundedWal",
+      "index_and_wal": "indexAndWal",
+      "index_only": "indexOnly"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Reply.List.Metadata": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Add.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Create.Metadata": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.GetTenantDatabaseCollectionIdRequest.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Query.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Replace.NewMetadata": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Search.ReadLevel": {
+      "index_and_bounded_wal": "indexAndBoundedWal",
+      "index_and_wal": "indexAndWal",
+      "index_only": "indexOnly"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Update.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Collections.Request.Upsert.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.API.Tenants.Databases.Reply.List.Metadata": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.AddCollectionRecordsPayload.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.Collection.Metadata": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.ConditionalGetResponse.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.ConditionalGetResponse.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.ConditionalTransactionOperationPayload": {
+      "object(operation=add)": "add",
+      "object(operation=delete)": "delete",
+      "object(operation=update)": "update",
+      "object(operation=upsert)": "upsert"
+    },
+    "Chroma.ConditionalTransactionOperationPayload.Add.Operation": {
+      "add": "add"
+    },
+    "Chroma.ConditionalTransactionOperationPayload.Delete.Operation": {
+      "delete": "delete"
+    },
+    "Chroma.ConditionalTransactionOperationPayload.Update.Operation": {
+      "update": "update"
+    },
+    "Chroma.ConditionalTransactionOperationPayload.Upsert.Operation": {
+      "upsert": "upsert"
+    },
+    "Chroma.EmbeddingFunctionConfiguration": {
+      "object(type=known)": "known",
+      "object(type=legacy)": "legacy",
+      "object(type=unknown)": "unknown"
+    },
+    "Chroma.EmbeddingFunctionConfiguration.Known.TypeValue": {
+      "known": "known"
+    },
+    "Chroma.EmbeddingFunctionConfiguration.Legacy.TypeValue": {
+      "legacy": "legacy"
+    },
+    "Chroma.EmbeddingFunctionConfiguration.Unknown.TypeValue": {
+      "unknown": "unknown"
+    },
+    "Chroma.EmbeddingsPayload": {
+      "number[][]": "numberLists",
+      "string[]": "textList"
+    },
+    "Chroma.FtsIndexConfig.Algorithm": {
+      "token_bitmap": "tokenBitmap",
+      "trigram": "trigram"
+    },
+    "Chroma.GetResponse.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.GetResponse.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.HnswConfiguration.Space": {
+      "cosine": "cosine",
+      "ip": "ip",
+      "l2": "l2"
+    },
+    "Chroma.Key": {
+      "object": "object",
+      "string(Document)": "document",
+      "string(Embedding)": "embedding",
+      "string(Metadata)": "metadata",
+      "string(Score)": "score"
+    },
+    "Chroma.QueryResponse.Include": {
+      "distances": "distances",
+      "documents": "documents",
+      "embeddings": "embeddings",
+      "metadatas": "metadatas",
+      "uris": "uris"
+    },
+    "Chroma.QueryResponse.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.SearchResponse.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.SpannConfiguration.Space": {
+      "cosine": "cosine",
+      "ip": "ip",
+      "l2": "l2"
+    },
+    "Chroma.SpannIndexConfig.Quantize": {
+      "four_bit_rabit_q_with_u_search": "fourBitRabitQWithUSearch",
+      "none": "none"
+    },
+    "Chroma.SparseVectorIndexConfig.Algorithm": {
+      "max_score": "maxScore",
+      "wand": "wand"
+    },
+    "Chroma.UpdateCollectionRecordsPayload.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.UpdateEmbeddingsPayload": {
+      "number[][]": "numberLists",
+      "string[]": "textList"
+    },
+    "Chroma.UpsertCollectionRecordsPayload.Metadatas": {
+      "SparseVector": "sparseVector",
+      "boolean": "flag",
+      "boolean[]": "flagList",
+      "integer": "integer",
+      "integer[]": "integerList",
+      "number": "number",
+      "number[]": "numberList",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Chroma.VectorIndexConfig.Space": {
+      "cosine": "cosine",
+      "ip": "ip",
+      "l2": "l2"
+    }
+  },
   "nested": [
     "Chroma.API.Tenants.Databases.Batch.Get.Request.Create",
     "Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request.AddInput",
@@ -64,7 +357,7 @@
     "Chroma.API.Tenants.Databases.Collections.Request.ListQuery",
     "Chroma.API.Tenants.Databases.Collections.Request.Query",
     "Chroma.API.Tenants.Databases.Collections.Request.Query.Include",
-    "Chroma.API.Tenants.Databases.Collections.Request.QueryQuery",
+    "Chroma.API.Tenants.Databases.Collections.Request.Query2",
     "Chroma.API.Tenants.Databases.Collections.Request.Replace",
     "Chroma.API.Tenants.Databases.Collections.Request.Replace.NewMetadata",
     "Chroma.API.Tenants.Databases.Collections.Request.Search",
@@ -83,13 +376,20 @@
     "Chroma.Collection.Metadata",
     "Chroma.ConditionalGetResponse.Include",
     "Chroma.ConditionalGetResponse.Metadatas",
-    "Chroma.ConditionalTransactionOperationPayload.Object",
-    "Chroma.ConditionalTransactionOperationPayload.ObjectValue",
-    "Chroma.ConditionalTransactionOperationPayload.ObjectValueValue",
-    "Chroma.ConditionalTransactionOperationPayload.ObjectValueValueValue",
-    "Chroma.EmbeddingFunctionConfiguration.Object",
-    "Chroma.EmbeddingFunctionConfiguration.ObjectValue",
-    "Chroma.EmbeddingFunctionConfiguration.ObjectValueValue",
+    "Chroma.ConditionalTransactionOperationPayload.Add",
+    "Chroma.ConditionalTransactionOperationPayload.Add.Operation",
+    "Chroma.ConditionalTransactionOperationPayload.Delete",
+    "Chroma.ConditionalTransactionOperationPayload.Delete.Operation",
+    "Chroma.ConditionalTransactionOperationPayload.Update",
+    "Chroma.ConditionalTransactionOperationPayload.Update.Operation",
+    "Chroma.ConditionalTransactionOperationPayload.Upsert",
+    "Chroma.ConditionalTransactionOperationPayload.Upsert.Operation",
+    "Chroma.EmbeddingFunctionConfiguration.Known",
+    "Chroma.EmbeddingFunctionConfiguration.Known.TypeValue",
+    "Chroma.EmbeddingFunctionConfiguration.Legacy",
+    "Chroma.EmbeddingFunctionConfiguration.Legacy.TypeValue",
+    "Chroma.EmbeddingFunctionConfiguration.Unknown",
+    "Chroma.EmbeddingFunctionConfiguration.Unknown.TypeValue",
     "Chroma.FtsIndexConfig.Algorithm",
     "Chroma.GetResponse.Include",
     "Chroma.GetResponse.Metadatas",

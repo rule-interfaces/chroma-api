@@ -1,13 +1,17 @@
+public import Chroma_Types
+public import Coder
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension Chroma.API.Tenants.Databases.Collections {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts.API.Tenants.Databases.Collections {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct AttachedFunctions: AttachedFunctions.Interface, Sendable {
         public protocol Interface {
             func addInput(
@@ -15,22 +19,22 @@ extension Chroma.API.Tenants.Databases.Collections {
                 database: String,
                 collectionId: String,
                 name: String,
-                _ request: Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request.AddInput
+                _ request: ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request.AddInput
             ) async throws(Chroma.Failure) -> Chroma.AddAttachedFunctionInputResponse
             func detach(
                 tenant: String,
                 database: String,
                 collectionId: String,
                 name: String,
-                _ request: Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request.Detach
+                _ request: ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request.Detach
             ) async throws(Chroma.Failure) -> Chroma.DetachFunctionResponse
         }
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions: HTTP.Interface {}
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions: HTTP.Interface {}
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.AddInput: HTTP.Operation {
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.AddInput: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -43,11 +47,11 @@ extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.AddInput: H
         "attached_functions"
         \.name
         "add_input"
-        HTTP.Body.json(Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request.AddInput.self)
+        HTTP.Body.json(ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request.AddInput.self)
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Detach: HTTP.Operation {
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Detach: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -60,26 +64,26 @@ extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Detach: HTT
         "attached_functions"
         \.name
         "detach"
-        HTTP.Body.json(Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request.Detach.self)
+        HTTP.Body.json(ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request.Detach.self)
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions {
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions {
     public enum Request {}
 }
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request {
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct AddInput: Hashable, Sendable, JSON.Coded {
-        public var inputCollectionId: String
+        public var inputCollectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(inputCollectionId: String) {
+        public init(inputCollectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
             self.inputCollectionId = inputCollectionId
         }
     }
 }
 
-extension Chroma.API.Tenants.Databases.Collections.AttachedFunctions.Request {
+extension ChromaContracts.API.Tenants.Databases.Collections.AttachedFunctions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Detach: Hashable, Sendable, JSON.Coded {
         public var deleteOutput: Bool?

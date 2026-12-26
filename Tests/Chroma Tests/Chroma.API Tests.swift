@@ -83,8 +83,8 @@ extension Chroma.API.Test.Unit {
         let numbers = try Self.read(Chroma.EmbeddingsPayload.self, "[[0.5,1.5]]")
         let texts = try Self.read(Chroma.EmbeddingsPayload.self, #"["AAAAPw=="]"#)
 
-        #expect(numbers.value == .list([[0.5, 1.5]]))
-        #expect(texts.value == .listValue(["AAAAPw=="]))
+        #expect(numbers.value == .numberLists([[0.5, 1.5]]))
+        #expect(texts.value == .textList(["AAAAPw=="]))
         #expect(texts.value == texts.again)
     }
 

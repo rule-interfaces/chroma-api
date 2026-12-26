@@ -31,7 +31,7 @@
             }
             let chroma = Chroma.API(over: try Chroma.client(token: "secret", over: network))
 
-            _ = try await Chroma.Path(chroma).tenant("t").database("d").collection("c").add(embeddings: .list([[0.5]]), ids: ["a"], documents: ["x"])
+            _ = try await Chroma.Path(chroma).tenant("t").database("d").collection("c").add(embeddings: .numberLists([[0.5]]), ids: ["a"], documents: ["x"])
 
             let request = try #require(asked.withLock { $0.first })
             #expect(request.method == .post)

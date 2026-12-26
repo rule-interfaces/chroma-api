@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Chroma Generator: writes Sources/Chroma/Generated from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
@@ -34,14 +35,30 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros", "IETF_RFC_9562"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_9562"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "Chroma Types",
+            dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON IETF RFC 9562", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+            ]
+        ),
         .target(
             name: "Chroma",
             dependencies: [
@@ -59,7 +76,10 @@ let package = Package(
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "Byte", package: "byte"),
+                .target(name: "Chroma Types"),
+                .product(name: "Form IETF RFC 4122", package: "form"),
+                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
+                .product(name: "JSON IETF RFC 9562", package: "json"),
             ]
         ),
         .target(
@@ -77,7 +97,6 @@ let package = Package(
             name: "Chroma Test Support",
             dependencies: [
                 .target(name: "Chroma"),
-                .product(name: "Interface Test Support", package: "interface"),
             ]
         ),
         .executableTarget(

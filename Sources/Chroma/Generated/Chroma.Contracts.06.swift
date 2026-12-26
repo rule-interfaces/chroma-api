@@ -1,11 +1,12 @@
+public import Chroma_Types
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 
-extension Chroma.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension ChromaContracts.API {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Reset: Reset.Interface, Sendable {
         public protocol Interface {
             func create() async throws(Chroma.Failure) -> String
@@ -13,9 +14,9 @@ extension Chroma.API {
     }
 }
 
-extension Chroma.API.Reset: HTTP.Interface {}
+extension ChromaContracts.API.Reset: HTTP.Interface {}
 
-extension Chroma.API.Reset.Create: HTTP.Operation {
+extension ChromaContracts.API.Reset.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post

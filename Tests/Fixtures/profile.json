@@ -1,6 +1,5 @@
 {
   "namespace": "Chroma",
-  "oneModule": true,
   "root": "/api/v2",
   "corrections": {
     "paths": {
