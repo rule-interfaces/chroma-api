@@ -1,4 +1,5 @@
 import Byte
+public import Chroma_Types
 public import Coder
 public import HTTP
 public import HTTP_Router

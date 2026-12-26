@@ -1,3 +1,4 @@
+public import Chroma_Types
 public import JSON
 public import JSON_Macros
 
