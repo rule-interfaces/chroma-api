@@ -96,7 +96,7 @@ let package = Package(
         .target(
             name: "Chroma Test Support",
             dependencies: [
-                .target(name: "Chroma"),
+                .target(name: "Chroma")
             ]
         ),
         .executableTarget(
