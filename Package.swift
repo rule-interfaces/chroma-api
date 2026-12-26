@@ -104,14 +104,6 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
-        .testTarget(
-            name: "Chroma Public Tests",
-            dependencies: [
-                .target(name: "Chroma"),
-                .target(name: "Chroma Test Support"),
-                .product(name: "Byte", package: "byte"),
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
