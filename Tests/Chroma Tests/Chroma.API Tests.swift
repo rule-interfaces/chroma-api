@@ -96,4 +96,35 @@ extension Chroma.API.Test.Unit {
             _ = try await Chroma.Path(chroma).tenant("t").database("d").collection("c").get()
         }
     }
+
+    struct Offline: Swift.Error {}
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a client that gets no answer is unreachable, and one that gets other bytes cannot read them`() async {
+        let offline = Chroma.API(sending: { _ in throw Offline() })
+        await #expect(throws: Chroma.Failure.unreachable) {
+            _ = try await Chroma.Path(offline).tenant("t").database("d").collection("c").get()
+        }
+        let garbled = Self.answering(.ok, "{")
+        await #expect(throws: Chroma.Failure.unreadable) {
+            _ = try await Chroma.Path(garbled).tenant("t").database("d").collection("c").get()
+        }
+    }
+
+    @Test
+    func `a refusal is written as the response it is read from`() throws {
+        for failure in [Chroma.Failure.refused(.notFound, reason: "gone"), .refused(.notFound, reason: nil)] {
+            var response = HTTP.Router.Response(status: .ok, headers: [], content: nil)
+            try Chroma.Failure.refusal.serialize(failure, into: &response)
+            #expect(try Chroma.Failure.refusal.parse(&response) == failure)
+        }
+        var response = HTTP.Router.Response(status: .ok, headers: [], content: nil)
+        #expect(throws: HTTP.Router.Error.self) { try Chroma.Failure.refusal.serialize(.unreachable, into: &response) }
+    }
+
+    @Test
+    func `a token from text is the token written as a literal`() {
+        let text = "secret"
+        #expect(Chroma.Token(text) == "secret")
+    }
 }
