@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Chroma.Failure {
     @Coded(nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, Hashable {
         public var error: String?
         public var message: String?
 
