@@ -4,7 +4,7 @@ An unofficial interface for the Chroma API. Not affiliated with Chroma.
 
 Use this package when a program stores and searches embeddings in Chroma.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 The API description in `Tests/Fixtures/openapi.json` keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE-APACHE`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add.
 
