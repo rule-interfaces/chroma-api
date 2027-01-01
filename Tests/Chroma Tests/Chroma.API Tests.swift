@@ -7,6 +7,7 @@ import HTTP_Router_Interface
 import Interface
 import Interface_Test_Support
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Chroma.API {
@@ -88,7 +89,7 @@ extension Chroma.API.Test.Unit {
         #expect(texts.value == texts.again)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a refusal is the status and words Chroma answered`() async {
         let chroma = Self.answering(.notFound, #"{"error":"NotFoundError","message":"Collection does not exist."}"#)
 
@@ -99,7 +100,7 @@ extension Chroma.API.Test.Unit {
 
     struct Offline: Swift.Error {}
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a client that gets no answer is unreachable, and one that gets other bytes cannot read them`() async {
         let offline = Chroma.API(sending: { _ in throw Offline() })
         await #expect(throws: Chroma.Failure.unreachable) {
