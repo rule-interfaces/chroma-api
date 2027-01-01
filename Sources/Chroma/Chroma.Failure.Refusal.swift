@@ -41,13 +41,13 @@ extension Chroma.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Chroma.Failure.Explanation.coder.serialize(Chroma.Failure.Explanation(message: reason), into: &text)
+            text = try Chroma.Failure.Explanation.coder.serialize(Chroma.Failure.Explanation(message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
