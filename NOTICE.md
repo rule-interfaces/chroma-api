@@ -1,0 +1,3 @@
+# Notice
+
+`Tests/Fixtures/openapi.json` is the OpenAPI 3.1 description of Chroma's database API, unchanged, as the server of [chroma-core/chroma](https://github.com/chroma-core/chroma) at commit `de23e66316caa9edbc571427c9d9e617a8abf458` serves it at `/openapi.json` (built and read on 25 December 2026). Chroma is Copyright its authors and licensed under the [Apache License 2.0](https://github.com/chroma-core/chroma/blob/main/LICENSE). `Sources/Chroma/Generated` and `Sources/Chroma Types/Generated` are generated from it. `Tests/Fixtures/profile.json` states one change: the tenant's path parameter has one name, `tenant`.
