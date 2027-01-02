@@ -21,12 +21,12 @@ extension Chroma.API {
 extension Chroma.API.Test.Unit {
     static func answering(_ status: HTTP.Status, _ body: String) -> Chroma.API {
         Chroma.API(sending: { _ in
-            HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
         })
     }
 
     static func read<Value: JSON.Coded>(_: Value.Type = Value.self, _ text: String) throws -> (value: Value, again: Value) {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         let value = try Value.coder.parse(json: try JSON.coder.parse(bytes.span))
         return (value, try Value.coder.parse(json: try Value.coder.json(value)))
     }

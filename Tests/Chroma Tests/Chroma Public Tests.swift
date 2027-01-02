@@ -9,7 +9,7 @@ struct `Chroma Public Tests` {
     @Test(.hang)
     func `names a call type and calls it`() async throws {
         let chroma = Chroma.API(sending: { _ in
-            HTTP.Router.Response(status: .ok, headers: [], content: "1.0.0".utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "1.0.0"))
         })
         let call: Chroma.API.Call = .version(.get(.init()))
 

@@ -28,7 +28,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .created, headers: [], content: "{}".utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .created, headers: [], content: [Byte](utf8: "{}"))
             }
             let chroma = Chroma.API(over: try Chroma.client(token: "secret", over: network))
 
@@ -39,7 +39,7 @@
             #expect(request.target.reference == "https://api.trychroma.com/api/v2/tenants/t/databases/d/collections/c/add")
             #expect(request.headers[Chroma.Token.field].first?.text == "secret")
             #expect(request.headers[.contentType].first?.text == "application/json")
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"embeddings":[[0.5]],"ids":["a"],"documents":["x"]}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"embeddings":[[0.5]],"ids":["a"],"documents":["x"]}"#)
         }
     }
 #endif
